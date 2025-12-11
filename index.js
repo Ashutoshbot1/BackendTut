@@ -1,12 +1,8 @@
-import express from "express";
 import dotenv from "dotenv";
+import CONNECT_DB from "./src/db/index.js";
 
-const app = express();
-
-app.get("/", (req, res) => {
-  res.send("Hello Ashutosh");
+dotenv.config({
+  path: "./env",
 });
 
-app.listen(process.env.PORT, () => {
-  console.log(`Example app listening on port ${process.env.PORT}`);
-});
+CONNECT_DB();
